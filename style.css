@@ -4,223 +4,206 @@
 
 body {
   margin: 0;
-  padding: 24px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #111317;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  background: #0e1116;
   color: #f3f4f6;
   line-height: 1.6;
 }
 
 .page {
-  max-width: 1020px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
 .top-bar {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-.pill {
+.badge {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background-color: rgba(250, 204, 21, 0.14);
+  background: rgba(250, 204, 21, 0.14);
   color: #facc15;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
 h1 {
   margin: 0 0 6px;
-  font-size: 1.65rem;
+  font-size: 1.5rem;
 }
 
 h2 {
   margin: 0 0 14px;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .subtitle {
   margin: 0;
   color: #9ca3af;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
-.flow-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.flow-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
-  background-color: #191d24;
-  border: 1px solid #2a303c;
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-.flow-step {
-  flex: 1 1 170px;
-  background-color: #111317;
-  border: 1px solid #262c38;
-  border-radius: 10px;
-  padding: 10px 12px;
+.flow-box {
+  background: #161b22;
+  border: 1px solid #262e3a;
+  border-radius: 12px;
+  padding: 12px;
 }
 
-.step-num {
+.num {
   display: inline-block;
   width: 22px;
   height: 22px;
   line-height: 22px;
   text-align: center;
   border-radius: 50%;
-  background-color: #facc15;
-  color: #111317;
+  background: #facc15;
+  color: #0e1116;
   font-weight: 700;
   font-size: 0.8rem;
   margin-left: 6px;
 }
 
-.flow-step strong {
-  font-size: 0.92rem;
+.flow-box strong {
+  font-size: 0.9rem;
 }
 
-.flow-step small {
+.flow-box small {
   display: block;
-  color: #9ca3af;
   margin-top: 4px;
+  color: #9ca3af;
+  font-size: 0.86rem;
 }
 
-.flow-arrow {
-  color: #facc15;
-  font-size: 1.3rem;
-  font-weight: bold;
-}
-
-.panel {
-  background-color: #191d24;
-  border: 1px solid #2a303c;
+.card {
+  background: #161b22;
+  border: 1px solid #262e3a;
   border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 20px;
+  padding: 16px;
+  margin-bottom: 18px;
 }
 
-.form-grid {
+.inputs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
   align-items: end;
 }
 
 .field label {
   display: block;
-  font-size: 0.86rem;
-  color: #cbd5e1;
   margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: #d1d5db;
 }
 
 .field input,
 .field select {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #343c4b;
-  background-color: #111317;
+  border-radius: 10px;
+  border: 1px solid #303946;
+  background: #0e1116;
   color: #f9fafb;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
 }
 
-.actions {
+.btn-group {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
 button {
-  padding: 10px 16px;
-  border-radius: 8px;
+  flex: 1 1 110px;
+  padding: 10px 14px;
+  border-radius: 10px;
   border: none;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.btn-main {
-  background-color: #facc15;
-  color: #111317;
+.btn-primary {
+  background: #facc15;
+  color: #0e1116;
 }
 
-.btn-ghost {
-  background-color: #2a303c;
+.btn-secondary {
+  background: #262e3a;
   color: #f3f4f6;
 }
 
-.cards-grid {
+.summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
 }
 
-.metric-card {
-  background-color: #191d24;
-  border: 1px solid #2a303c;
-  border-radius: 14px;
-  padding: 18px;
-}
-
-.metric-card .label {
+.stat-label {
   display: block;
   color: #9ca3af;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-.metric-card .value {
+.stat-value {
   display: block;
-  font-size: 1.9rem;
-  margin-top: 8px;
+  margin-top: 6px;
+  font-size: 1.8rem;
 }
 
-.amber {
+.gold {
   color: #facc15;
 }
 
-.cyan {
+.blue {
   color: #38bdf8;
 }
 
 .poles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
 }
 
-.pole-item {
-  background-color: #111317;
-  border: 1px solid #2b3240;
+.pole-card {
+  background: #0e1116;
+  border: 1px solid #262e3a;
   border-radius: 10px;
-  padding: 14px;
+  padding: 12px;
   text-align: center;
 }
 
-.pole-title {
+.pole-name {
   font-weight: 700;
-  margin-bottom: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
 }
 
-.pole-voltage {
-  font-size: 1.35rem;
+.pole-volt {
+  font-size: 1.25rem;
   font-weight: 700;
   color: #4ade80;
 }
 
-.pole-state {
-  font-size: 0.8rem;
+.pole-note {
+  font-size: 0.78rem;
   color: #9ca3af;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
-.table-wrap {
+.table-box {
   overflow-x: auto;
 }
 
@@ -231,13 +214,14 @@ table {
 
 th,
 td {
-  padding: 10px 12px;
+  padding: 10px;
   text-align: right;
-  border-bottom: 1px solid #282e3a;
-  font-size: 0.9rem;
+  border-bottom: 1px solid #222933;
+  font-size: 0.86rem;
+  white-space: nowrap;
 }
 
 th {
   color: #9ca3af;
-  background-color: #14181e;
+  background: #11161d;
 }
