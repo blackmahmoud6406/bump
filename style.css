@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #111317;
+  color: #f3f4f6;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  margin-bottom: 20px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(250, 204, 21, 0.14);
+  color: #facc15;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background-color: #191d24;
+  border: 1px solid #2a303c;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.flow-step {
+  flex: 1 1 170px;
+  background-color: #111317;
+  border: 1px solid #262c38;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.step-num {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #facc15;
+  color: #111317;
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-left: 6px;
+}
+
+.flow-step strong {
+  font-size: 0.92rem;
+}
+
+.flow-step small {
+  display: block;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.flow-arrow {
+  color: #facc15;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.panel {
+  background-color: #191d24;
+  border: 1px solid #2a303c;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #343c4b;
+  background-color: #111317;
+  color: #f9fafb;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-main {
+  background-color: #facc15;
+  color: #111317;
+}
+
+.btn-ghost {
+  background-color: #2a303c;
+  color: #f3f4f6;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  background-color: #191d24;
+  border: 1px solid #2a303c;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.metric-card .label {
+  display: block;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.metric-card .value {
+  display: block;
+  font-size: 1.9rem;
+  margin-top: 8px;
+}
+
+.amber {
+  color: #facc15;
+}
+
+.cyan {
+  color: #38bdf8;
+}
+
+.poles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.pole-item {
+  background-color: #111317;
+  border: 1px solid #2b3240;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.pole-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pole-voltage {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.pole-state {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid #282e3a;
+  font-size: 0.9rem;
+}
+
+th {
+  color: #9ca3af;
+  background-color: #14181e;
+}
