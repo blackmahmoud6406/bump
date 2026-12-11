@@ -3,196 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نسخة تجريبية - تحليل طاقة المطب وعواميد النور</title>
+  <title>تحليل طاقة المطب وعواميد النور</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="page">
     <header class="top-bar">
-      <div>
-        <span class="pill">نسخة تجريبية • Java + HTML + CSS</span>
-        <h1>تحليل الجهد من المطب إلى عواميد النور</h1>
-        <p class="subtitle">
-          محاكاة يدوية لحركة المطب (عربية لعبة أو ضغط يدوي) لحساب الجهد الداخل ثم الجهد الخارج ثم جهد كل عمود منفصل.
-        </p>
-      </div>
+      <span class="badge">HTML + CSS + JS • GitHub Pages</span>
+      <h1>تحليل الجهد من المطب إلى عواميد النور</h1>
+      <p class="subtitle">
+        نسخة ويب مباشرة لحساب الجهد اللي دخل من المطب، والجهد الخارج لعواميد النور، والجهد الواصل لكل عمود بشكل منفصل.
+      </p>
     </header>
 
-    <!-- مخطط تدفق الفكرة مثل الموديل -->
-    <section class="flow-strip" aria-label="مسار الطاقة">
-      <div class="flow-step">
-        <span class="step-num">1</span>
-        <strong>حركة على المطب</strong>
-        <small>عربية لعبة أو ضغط إصبع</small>
+    <section class="flow-bar">
+      <div class="flow-box">
+        <span class="num">1</span>
+        <strong>حركة المطب</strong>
+        <small id="flowMotion">ضغط يدوي</small>
       </div>
-      <div class="flow-arrow">←</div>
-      <div class="flow-step">
-        <span class="step-num">2</span>
-        <strong>الجهد الداخل من المطب</strong>
+      <div class="flow-box">
+        <span class="num">2</span>
+        <strong>الجهد الداخل</strong>
         <small id="flowIn">0.00 V</small>
       </div>
-      <div class="flow-arrow">←</div>
-      <div class="flow-step">
-        <span class="step-num">3</span>
-        <strong>الجهد الخارج للعواميد</strong>
+      <div class="flow-box">
+        <span class="num">3</span>
+        <strong>الجهد الخارج</strong>
         <small id="flowOut">0.00 V</small>
       </div>
-      <div class="flow-arrow">←</div>
-      <div class="flow-step">
-        <span class="step-num">4</span>
-        <strong>توزيع كل عمود لوحده</strong>
-        <small id="flowPerPole">0.00 V / عمود</small>
+      <div class="flow-box">
+        <span class="num">4</span>
+        <strong>لكل عمود</strong>
+        <small id="flowEach">0.00 V</small>
       </div>
     </section>
 
-    <!-- إدخال القيم يدوياً للتجربة -->
-    <section class="panel">
+    <section class="card">
       <h2>إدخال بيانات التجربة</h2>
-      <div class="form-grid">
+      <div class="inputs-grid">
         <div class="field">
-          <label for="voltage">الجهد الداخل من المطب (Volt)</label>
-          <input id="voltage" type="number" step="0.1" min="0" value="9.0" />
+          <label for="voltageInput">الجهد الداخل من المطب (V)</label>
+          <input type="number" id="voltageInput" step="0.1" min="0" value="9.0" inputmode="decimal" />
         </div>
 
         <div class="field">
-          <label for="poles">عدد عواميد النور</label>
-          <select id="poles">
-            <option value="3">3 عواميد (كما في الصورة)</option>
+          <label for="polesSelect">عدد عواميد النور</label>
+          <select id="polesSelect">
+            <option value="3">3 عواميد</option>
             <option value="4" selected>4 عواميد</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="efficiency">نسبة التحويل/الكفاءة (0.1 إلى 1.0)</label>
-          <input id="efficiency" type="number" step="0.05" min="0.1" max="1" value="0.85" />
+          <label for="efficiencyInput">نسبة الكفاءة (0.1 إلى 1.0)</label>
+          <input type="number" id="efficiencyInput" step="0.05" min="0.1" max="1" value="0.85" inputmode="decimal" />
         </div>
 
         <div class="field">
-          <label for="motion">نوع الحركة</label>
-          <select id="motion">
-            <option value="Toy Car">عربية لعبة</option>
-            <option value="Manual Press">ضغط يدوي بالصباع</option>
+          <label for="motionSelect">نوع الحركة</label>
+          <select id="motionSelect">
+            <option value="ضغط يدوي">ضغط يدوي</option>
+            <option value="عربية لعبة">عربية لعبة</option>
           </select>
         </div>
 
-        <div class="actions">
-          <button type="button" class="btn-main" onclick="analyzeVoltage()">حساب النتائج</button>
-          <button type="button" class="btn-ghost" onclick="resetTable()">مسح السجل</button>
+        <div class="btn-group">
+          <button type="button" id="calcBtn" class="btn-primary">حساب وتحليل</button>
+          <button type="button" id="clearBtn" class="btn-secondary">مسح السجل</button>
         </div>
       </div>
     </section>
 
-    <!-- النتائج بالترتيب المطلوب -->
-    <section class="cards-grid">
-      <article class="metric-card">
-        <span class="label">أولاً: الجهد اللي دخل من المطب</span>
-        <strong class="value amber" id="resBumpIn">0.00 V</strong>
-      </article>
+    <section class="summary-grid">
+      <div class="card stat-card">
+        <span class="stat-label">1. الجهد اللي دخل من المطب</span>
+        <strong class="stat-value gold" id="bumpInValue">0.00 V</strong>
+      </div>
 
-      <article class="metric-card">
-        <span class="label">ثانياً: الجهد اللي خرج لعواميد النور</span>
-        <strong class="value cyan" id="resTotalOut">0.00 V</strong>
-      </article>
+      <div class="card stat-card">
+        <span class="stat-label">2. الجهد اللي خرج لعواميد النور</span>
+        <strong class="stat-value blue" id="polesOutValue">0.00 V</strong>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2>ثالثاً: الجهد اللي وصل لكل عمود بشكل منفصل</h2>
-      <div class="poles-grid" id="polesList"></div>
+    <section class="card">
+      <h2>3. الجهد اللي وصل لكل عمود بشكل منفصل</h2>
+      <div class="poles-grid" id="polesContainer"></div>
     </section>
 
-    <!-- جدول تحليل البيانات -->
-    <section class="panel">
-      <h2>تحليل سجل الحركات (Data Analysis Log)</h2>
-      <div class="table-wrap">
+    <section class="card">
+      <h2>سجل التحليل (Data Analysis)</h2>
+      <div class="table-box">
         <table>
           <thead>
             <tr>
               <th>الوقت</th>
               <th>الحركة</th>
-              <th>جهد المطب الداخل</th>
-              <th>الجهد الخارج الكلي</th>
-              <th>جهد كل عمود</th>
+              <th>الجهد الداخل</th>
+              <th>الجهد الخارج</th>
+              <th>تفاصيل الأعمدة</th>
             </tr>
           </thead>
-          <tbody id="logBody"></tbody>
+          <tbody id="historyTableBody"></tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <script>
-    const historyRows = [];
-
-    async function analyzeVoltage() {
-      const voltage = parseFloat(document.getElementById("voltage").value) || 0;
-      const poles = parseInt(document.getElementById("poles").value, 10) || 4;
-      const efficiency = parseFloat(document.getElementById("efficiency").value) || 0.85;
-      const motion = document.getElementById("motion").value;
-
-      let result;
-      try {
-        const url = `/api/analyze?voltage=${encodeURIComponent(voltage)}&poles=${encodeURIComponent(poles)}&efficiency=${encodeURIComponent(efficiency)}&motion=${encodeURIComponent(motion)}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("Java server not reachable");
-        result = await response.json();
-      } catch (_) {
-        const totalOut = +(voltage * efficiency).toFixed(2);
-        const each = +(totalOut / poles).toFixed(2);
-        result = {
-          time: new Date().toTimeString().slice(0, 8),
-          motionType: motion,
-          bumpInputVoltage: +voltage.toFixed(2),
-          totalPolesOutputVoltage: totalOut,
-          poleVoltages: Array.from({ length: poles }, () => each)
-        };
-      }
-
-      updateUI(result);
-    }
-
-    function updateUI(data) {
-      const poleVoltages = data.poleVoltages || [];
-      const firstPole = poleVoltages.length ? poleVoltages[0] : 0;
-
-      document.getElementById("resBumpIn").textContent = `${data.bumpInputVoltage.toFixed(2)} V`;
-      document.getElementById("resTotalOut").textContent = `${data.totalPolesOutputVoltage.toFixed(2)} V`;
-
-      document.getElementById("flowIn").textContent = `${data.bumpInputVoltage.toFixed(2)} V`;
-      document.getElementById("flowOut").textContent = `${data.totalPolesOutputVoltage.toFixed(2)} V`;
-      document.getElementById("flowPerPole").textContent = `${firstPole.toFixed(2)} V / عمود`;
-
-      const polesList = document.getElementById("polesList");
-      polesList.innerHTML = "";
-      poleVoltages.forEach((v, index) => {
-        const div = document.createElement("div");
-        div.className = "pole-item";
-        div.innerHTML = `
-          <div class="pole-title">عمود نور رقم ${index + 1}</div>
-          <div class="pole-voltage">${v.toFixed(2)} V</div>
-          <div class="pole-state">${v > 0 ? "تم وصول جهد" : "0.00 V"}</div>
-        `;
-        polesList.appendChild(div);
-      });
-
-      historyRows.unshift(data);
-      const tbody = document.getElementById("logBody");
-      tbody.innerHTML = historyRows.map(row => `
-        <tr>
-          <td>${row.time}</td>
-          <td>${row.motionType === "Toy Car" ? "عربية لعبة" : "ضغط يدوي"}</td>
-          <td>${row.bumpInputVoltage.toFixed(2)} V</td>
-          <td>${row.totalPolesOutputVoltage.toFixed(2)} V</td>
-          <td>${(row.poleVoltages || []).map((val, idx) => `عمود ${idx + 1}: ${val.toFixed(2)}V`).join(" | ")}</td>
-        </tr>
-      `).join("");
-    }
-
-    function resetTable() {
-      historyRows.length = 0;
-      document.getElementById("logBody").innerHTML = "";
-    }
-
-    analyzeVoltage();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
